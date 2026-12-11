@@ -103,4 +103,3 @@ jobs:
         gh release create "$TAG" release-apks/*.apk \
           --title "DXMusic $TAG" \
           --generate-notes
-        if-no-files-found: error

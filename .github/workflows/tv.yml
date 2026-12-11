@@ -17,6 +17,7 @@ on:
       - 'gradle.properties'
       - 'gradle/**'
       - '.github/workflows/tv.yml'
+  workflow_dispatch:
   pull_request:
     paths:
       - 'tv/**'
@@ -29,6 +30,7 @@ on:
       - 'gradle.properties'
       - 'gradle/**'
       - '.github/workflows/tv.yml'
+  workflow_dispatch:
 
 concurrency:
   group: tv-${{ github.workflow }}-${{ github.ref }}
@@ -51,9 +53,10 @@ jobs:
 
       - name: Write local.properties
         run: |
-          echo "LASTFM_API_KEY=${{ secrets.LASTFM_API_KEY }}" > local.properties
-          echo "LASTFM_SECRET=${{ secrets.LASTFM_SECRET }}" >> local.properties
-          echo "LISTEN_TOGETHER_SERVER=${{ secrets.LISTEN_TOGETHER_SERVER }}" >> local.properties
+          : > local.properties
+          [ -n "${{ secrets.LASTFM_API_KEY }}" ] && echo "LASTFM_API_KEY=${{ secrets.LASTFM_API_KEY }}" >> local.properties || true
+          [ -n "${{ secrets.LASTFM_SECRET }}" ] && echo "LASTFM_SECRET=${{ secrets.LASTFM_SECRET }}" >> local.properties || true
+          [ -n "${{ secrets.LISTEN_TOGETHER_SERVER }}" ] && echo "LISTEN_TOGETHER_SERVER=${{ secrets.LISTEN_TOGETHER_SERVER }}" >> local.properties || true
 
       # The local debug key, so this APK installs over a local dev build and
       # back. Fork PRs get no secrets; AGP then makes a throwaway key itself.
@@ -73,7 +76,7 @@ jobs:
       - name: Upload the TV dev APK
         uses: actions/upload-artifact@v4
         with:
-          name: bitchord-tv-dev-debug
+          name: dxmusic-tv-dev-debug
           path: tv/build/outputs/apk/dev/debug/*universal*.apk
 
       - name: Upload build reports

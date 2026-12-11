@@ -9,10 +9,12 @@ on:
     paths:
       - 'web/**'
       - '.github/workflows/web.yml'
+  workflow_dispatch:
   pull_request:
     paths:
       - 'web/**'
       - '.github/workflows/web.yml'
+  workflow_dispatch:
 
 concurrency:
   group: web-${{ github.workflow }}-${{ github.ref }}

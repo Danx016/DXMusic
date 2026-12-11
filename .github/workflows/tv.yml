@@ -17,7 +17,6 @@ on:
       - 'gradle.properties'
       - 'gradle/**'
       - '.github/workflows/tv.yml'
-  workflow_dispatch:
   pull_request:
     paths:
       - 'tv/**'

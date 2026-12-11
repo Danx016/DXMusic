@@ -27,7 +27,7 @@ jobs:
         run: |
           git remote add upstream https://github.com/kushagrasinghx/BitChord.git
           git fetch upstream main
-          git merge upstream/main --no-edit
+          git merge -X ours upstream/main --no-edit
 
       - name: Push changes to fork
         run: git push origin main

@@ -31,12 +31,16 @@ jobs:
         [ -n "${{ secrets.LISTEN_TOGETHER_SERVER }}" ] && echo "LISTEN_TOGETHER_SERVER=${{ secrets.LISTEN_TOGETHER_SERVER }}" >> local.properties || true
         [ -n "${{ secrets.ADDON_AUTH_SERVER }}" ] && echo "ADDON_AUTH_SERVER=${{ secrets.ADDON_AUTH_SERVER }}" >> local.properties || true
 
-        echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '[:space:]' | base64 -d > bitchord-release.jks
+        echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '[:space:]' | base64 -d > bitchord-release.jks || true
+        echo "Decoded keystore bytes: $(wc -c < bitchord-release.jks)"
+        if [ ! -s bitchord-release.jks ]; then
+          echo "::error::KEYSTORE_BASE64 secret is empty or invalid base64 (got 0 bytes)."
+          exit 1
+        fi
         if openssl pkcs12 -in bitchord-release.jks -nodes -passin "pass:${{ secrets.KEYSTORE_PASSWORD }}" -out /tmp/ks.pem 2>/dev/null; then
           openssl pkcs12 -export -in /tmp/ks.pem -inkey /tmp/ks.pem -name "${{ secrets.KEY_ALIAS }}" \
             -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1 \
-            -out bitchord-release-fixed.jks -passout "pass:${{ secrets.KEYSTORE_PASSWORD }}"
-          mv bitchord-release-fixed.jks bitchord-release.jks
+            -out bitchord-release-fixed.jks -passout "pass:${{ secrets.KEYSTORE_PASSWORD }}" && mv bitchord-release-fixed.jks bitchord-release.jks
           rm -f /tmp/ks.pem
         fi
         keytool -list -keystore bitchord-release.jks -storepass "${{ secrets.KEYSTORE_PASSWORD }}" -alias "${{ secrets.KEY_ALIAS }}"

@@ -101,11 +101,11 @@ export function AppShell() {
   if (mobile) {
     banner = (
       <Banner
-        title="BitChord is better in the app."
-        detail="Phone browsers can’t run the BitChord extension. The Android app has everything."
+        title="BitChord es mejor en la app."
+        detail="Los navegadores de teléfono no pueden ejecutar la extensión de BitChord. La app de Android lo tiene todo."
         action={
           <a className={bannerButtonClass} href={config.androidAppUrl} target="_blank" rel="noreferrer">
-            Get the App
+            Obtener la app
           </a>
         }
       />
@@ -113,11 +113,11 @@ export function AppShell() {
   } else if (extension.state === 'missing' && !bannerDismissed) {
     banner = (
       <Banner
-        title="Play YouTube Music with the BitChord extension."
-        detail="Playback, YouTube Music sign-in, Spotify and Discord need the extension. Addons and lyrics work without it."
+        title="Reproduce YouTube Music con la extensión de BitChord."
+        detail="La reproducción, el inicio de sesión de YouTube Music, Spotify y Discord necesitan la extensión. Los complementos y las letras funcionan sin ella."
         action={
           <PrefetchLink className={bannerButtonClass} to="/extension">
-            Get the Extension
+            Obtener la extensión
           </PrefetchLink>
         }
         onDismiss={dismissBanner}

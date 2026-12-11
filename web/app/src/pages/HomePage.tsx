@@ -7,7 +7,7 @@ import type { Track } from '@/data/music/types';
 import { HomeSkeleton } from '@/skeletons/PageSkeletons';
 import { ShelfSkeleton } from '@/skeletons/ShelfSkeleton';
 
-const RECENT_TITLE = 'Recently Played';
+const RECENT_TITLE = 'Reproducido recientemente';
 const RECENT_LIMIT = 20;
 const RECENT_SOURCE = { title: RECENT_TITLE, type: 'home' as const };
 
@@ -48,7 +48,7 @@ export default function HomePage() {
   if (missing) {
     return (
       <>
-        <PageHeader title="Home" />
+        <PageHeader title="Inicio" />
         <NeedsExtension />
       </>
     );
@@ -57,7 +57,7 @@ export default function HomePage() {
   if (home.isError && !home.data) {
     return (
       <>
-        <PageHeader title="Home" />
+        <PageHeader title="Inicio" />
         <LoadError error={home.error} onRetry={() => void home.refetch()} />
       </>
     );
@@ -67,10 +67,17 @@ export default function HomePage() {
   // YouTube's feed can carry its own, older Recently Played; the history wins, as on the phone.
   const shelves = home.data.pages
     .flatMap((page) => page.data)
-    .filter((shelf) => !(recent.length > 0 && shelf.title.trim().toLowerCase() === RECENT_TITLE.toLowerCase()));
+    .filter(
+      (shelf) =>
+        !(
+          recent.length > 0 &&
+          (shelf.title.trim().toLowerCase() === RECENT_TITLE.toLowerCase() ||
+            shelf.title.trim().toLowerCase() === 'recently played')
+        ),
+    );
   return (
     <>
-      <PageHeader title="Home" />
+      <PageHeader title="Inicio" />
       {recent.length > 0 && <TrackShelf title={RECENT_TITLE} to="/library/recent" tracks={recent} source={RECENT_SOURCE} />}
       <Shelves shelves={shelves} />
       <div ref={sentinel} />

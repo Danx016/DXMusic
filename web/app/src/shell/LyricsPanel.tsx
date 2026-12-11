@@ -425,8 +425,8 @@ function LyricsView({
           className={`grid size-9 place-items-center rounded-pill transition-[background-color,color,scale] active:scale-95 ${
             romanization ? 'bg-quinary text-primary' : 'text-secondary hover:bg-quinary hover:text-primary'
           }`}
-          title="Pronounce"
-          aria-label="Pronounce"
+          title="Pronunciación"
+          aria-label="Pronunciación"
           aria-pressed={romanization}
           onClick={toggleRomanization}
         >
@@ -437,8 +437,8 @@ function LyricsView({
           className={`grid size-9 place-items-center rounded-pill transition-[background-color,color,scale] active:scale-95 ${
             translation ? 'bg-quinary text-primary' : 'text-secondary hover:bg-quinary hover:text-primary'
           }`}
-          title="Translate"
-          aria-label="Translate"
+          title="Traducir"
+          aria-label="Traducir"
           aria-pressed={translation}
           onClick={toggleTranslation}
         >
@@ -480,7 +480,7 @@ function ProviderPicker({
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [settings, setSettings] = useState(false);
   const close = useCallback(() => setAnchor(null), []);
-  const label = current ? sourceById(current)?.label : 'Lyrics';
+  const label = current ? sourceById(current)?.label : 'Letras';
 
   return (
     // Shown on hover: in full screen it sits quietly above the lines; in the
@@ -509,18 +509,18 @@ function ProviderPicker({
         </button>
         <button
           className="grid size-7 place-items-center rounded-pill text-secondary transition-colors hover:bg-quinary hover:text-primary"
-          aria-label="Lyric settings"
+          aria-label="Configuración de letras"
           onClick={() => setSettings(true)}
         >
           <Settings2 size={16} />
         </button>
         {anchor && (
-          <Menu anchor={anchor} placement="below-start" onClose={close} label="Lyrics provider">
+          <Menu anchor={anchor} placement="below-start" onClose={close} label="Proveedor de letras">
             <MenuItem checked={!picked} onSelect={() => (close(), pick(videoId, null))}>
-              Best available
+              Mejor disponible
             </MenuItem>
             <MenuSeparator />
-            <MenuHeader>Providers</MenuHeader>
+            <MenuHeader>Proveedores</MenuHeader>
             {enabledSources().map((id) => {
               const state = states[id];
               return (
@@ -543,7 +543,7 @@ function ProviderPicker({
               );
             })}
             <MenuSeparator />
-            <MenuItem onSelect={() => (close(), setSettings(true))}>Lyric Settings…</MenuItem>
+            <MenuItem onSelect={() => (close(), setSettings(true))}>Configuración de letras…</MenuItem>
           </Menu>
         )}
         {settings && <LyricsSettings onClose={() => setSettings(false)} />}
@@ -558,14 +558,14 @@ function PermissionNotice({ origins }: { origins: string[] }) {
     <div className="mx-4 my-1.5 flex items-center gap-2.5 rounded-[10px] bg-quinary px-2.5 py-2 type-callout text-secondary">
       <span>
         {names.slice(0, 2).join(', ')}
-        {names.length > 2 ? ` and ${names.length - 2} more` : ''} need the extension’s permission.
+        {names.length > 2 ? ` y ${names.length - 2} más` : ''} necesitan el permiso de la extensión.
       </span>
       <button
         className="flex-none type-callout-emphasized text-key"
         // The notice stays until the extension confirms the grant (checked when this tab comes back).
         onClick={() => void getBridge()?.call('lyrics.requestPermissions', { origins })}
       >
-        Allow
+        Permitir
       </button>
     </div>
   );
@@ -716,8 +716,8 @@ export function LyricsPanel({
       )}
       {!hasTrack ? (
         <div className={empty}>
-          <p className={emptyTitle}>No lyrics available</p>
-          <p>Play a song to see its lyrics here.</p>
+          <p className={emptyTitle}>No hay letras disponibles</p>
+          <p>Reproduce una canción para ver su letra aquí.</p>
         </div>
       ) : waitingForTrackOrLyrics ? (
         <div className={empty}>
@@ -739,13 +739,13 @@ export function LyricsPanel({
         )
       ) : displayPicked ? (
         <div className={empty}>
-          <p className={emptyTitle}>Not on {sourceById(displayPicked)?.label ?? 'this provider'}</p>
-          <p>This provider hasn’t got this song. Pick another, or Best available, in the list above.</p>
+          <p className={emptyTitle}>No disponible en {sourceById(displayPicked)?.label ?? 'este proveedor'}</p>
+          <p>Este proveedor no tiene esta canción. Elige otro, o Mejor disponible, en la lista de arriba.</p>
         </div>
       ) : (
         <div className={empty}>
-          <p className={emptyTitle}>No lyrics available</p>
-          <p>None of the lyric providers has this song. Try another in the list above.</p>
+          <p className={emptyTitle}>No hay letras disponibles</p>
+          <p>Ninguno de los proveedores de letras tiene esta canción. Prueba con otro en la lista de arriba.</p>
         </div>
       )}
     </div>

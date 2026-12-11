@@ -27,13 +27,13 @@ import { Select } from '@/components/Select';
 
 /** Allowed, or an Allow button that opens the extension's permission page. */
 function HostAccessValue({ access, request }: ReturnType<typeof useHostAccess>) {
-  const text = { checking: 'Checking…', unavailable: 'Needs the extension', granted: 'Allowed', needed: 'Not allowed' }[access];
+  const text = { checking: 'Comprobando…', unavailable: 'Requiere la extensión', granted: 'Permitido', needed: 'Sin permiso' }[access];
   return (
     <span className={settingsUi.value}>
       <span>{text}</span>
       {access === 'needed' && (
         <button className={settingsUi.inlineButton} onClick={request}>
-          Allow
+          Permitir
         </button>
       )}
     </span>
@@ -51,15 +51,15 @@ export function AppleMusicToggles() {
   return (
     <>
       <Toggle
-        label="Artist Art"
-        detail="Artist pages take Apple Music’s photo, logo and colour."
+        label="Arte de artista"
+        detail="Las páginas de artistas usan la foto, el logotipo y el color de Apple Music."
         icon={<Image size={18} />}
         checked={artistArt}
         onChange={setArtistArt}
       />
       <Toggle
-        label="Animated Artwork"
-        detail="Apple Music’s moving covers in the full-screen player and on album pages. Not on metered connections or with reduced motion."
+        label="Carátulas animadas"
+        detail="Portadas en movimiento de Apple Music en el reproductor a pantalla completa y en páginas de álbumes. No se usan en conexiones medidas o con movimiento reducido."
         icon={<Sparkles size={18} />}
         checked={motion}
         onChange={setMotion}
@@ -86,12 +86,12 @@ export function SpotifyIntegration() {
   if (auth.state !== 'ready') return <span className={settingsUi.value}>{spotifyText(auth)}</span>;
   const { browserSignedIn, connected, signedIn } = auth.auth;
   const action = !browserSignedIn
-    ? { label: 'Sign In', run: openSpotifySignIn }
+    ? { label: 'Iniciar sesión', run: openSpotifySignIn }
     : !connected
-      ? { label: 'Connect', run: () => connect.mutate(true) }
+      ? { label: 'Conectar', run: () => connect.mutate(true) }
       : !signedIn
-        ? { label: 'Retry', run: () => retry.mutate() }
-        : { label: 'Disconnect', run: () => connect.mutate(false) };
+        ? { label: 'Reintentar', run: () => retry.mutate() }
+        : { label: 'Desconectar', run: () => connect.mutate(false) };
   return (
     <span className={settingsUi.value}>
       <span title={auth.auth.problem ?? undefined}>{spotifyText(auth)}</span>
@@ -103,12 +103,12 @@ export function SpotifyIntegration() {
 }
 
 function spotifyText(auth: SpotifyAuthStatus): string {
-  if (auth.state === 'checking') return 'Checking…';
-  if (auth.state === 'unavailable') return 'Not available in this version yet';
+  if (auth.state === 'checking') return 'Comprobando…';
+  if (auth.state === 'unavailable') return 'Aún no disponible en esta versión';
   const { browserSignedIn, connected, signedIn, user } = auth.auth;
-  if (!browserSignedIn) return 'Not signed in in this browser';
-  if (!connected) return 'Disconnected';
-  return signedIn ? `Signed in as ${user?.name ?? 'your account'}` : 'Couldn’t read your account';
+  if (!browserSignedIn) return 'Sin sesión iniciada en este navegador';
+  if (!connected) return 'Desconectado';
+  return signedIn ? `Sesión iniciada como ${user?.name ?? 'tu cuenta'}` : 'No se pudo leer tu cuenta';
 }
 
 export function DiscordIntegration() {
@@ -126,23 +126,23 @@ export function DiscordIntegration() {
         onClick={() => (connected ? disconnect.mutate() : connect.mutate())}
         disabled={connect.isPending || disconnect.isPending}
       >
-        {connected ? 'Disconnect' : 'Connect'}
+        {connected ? 'Desconectar' : 'Conectar'}
       </button>
     </span>
   );
 }
 
 function discordText(status: DiscordStatus): string {
-  if (status.state === 'checking') return 'Checking…';
-  if (status.state === 'unavailable') return 'Not in this build of the extension';
+  if (status.state === 'checking') return 'Comprobando…';
+  if (status.state === 'unavailable') return 'No está en esta compilación de la extensión';
   const { available, connected, enabled, user, gateway, problem } = status.discord;
-  if (!available) return 'Not in this build of the extension';
-  if (!connected || !user) return 'Not connected';
-  if (!enabled) return `${user.name} · presence off`;
-  if (gateway === 'error') return problem ?? 'Couldn’t connect';
-  if (gateway === 'ready') return `${user.name} · showing what you play`;
-  if (gateway === 'connecting') return `${user.name} · connecting…`;
-  return `${user.name} · on`;
+  if (!available) return 'No está en esta compilación de la extensión';
+  if (!connected || !user) return 'No conectado';
+  if (!enabled) return `${user.name} · presencia desactivada`;
+  if (gateway === 'error') return problem ?? 'No se pudo conectar';
+  if (gateway === 'ready') return `${user.name} · mostrando lo que escuchas`;
+  if (gateway === 'connecting') return `${user.name} · conectando…`;
+  return `${user.name} · activado`;
 }
 
 export function Toggle({
@@ -185,7 +185,7 @@ export function CanvasToggle() {
   return (
     <Toggle
       label="Spotify Canvas"
-      detail="Spotify’s looping clip behind the lyrics. Not on metered connections or with reduced motion."
+      detail="El clip en bucle de Spotify detrás de las letras. No se usa en conexiones medidas o con movimiento reducido."
       icon={<Clapperboard size={18} />}
       checked={canvas}
       onChange={setCanvas}
@@ -194,16 +194,16 @@ export function CanvasToggle() {
 }
 
 const ACTIVITY_TYPES: { value: DiscordPresenceOptions['activityType']; label: string }[] = [
-  { value: 'listening', label: 'Listening to' },
-  { value: 'playing', label: 'Playing' },
-  { value: 'watching', label: 'Watching' },
-  { value: 'competing', label: 'Competing in' },
+  { value: 'listening', label: 'Escuchando' },
+  { value: 'playing', label: 'Jugando' },
+  { value: 'watching', label: 'Viendo' },
+  { value: 'competing', label: 'Compitiendo en' },
 ];
 
 const STATUSES: { value: DiscordPresenceOptions['status']; label: string }[] = [
-  { value: 'online', label: 'Online' },
-  { value: 'idle', label: 'Idle' },
-  { value: 'dnd', label: 'Do Not Disturb' },
+  { value: 'online', label: 'En línea' },
+  { value: 'idle', label: 'Ausente' },
+  { value: 'dnd', label: 'No molestar' },
   { value: 'invisible', label: 'Invisible' },
 ];
 
@@ -218,20 +218,20 @@ export function DiscordSettings() {
   return (
     <>
       <section className={settingsUi.group}>
-        <Toggle label="Show what you’re playing" checked={on} onChange={(v) => setEnabled.mutate(v)} />
+        <Toggle label="Mostrar lo que estás escuchando" checked={on} onChange={(v) => setEnabled.mutate(v)} />
         {on && (
           <>
             <label className={settingsUi.controlRow}>
-              <span>Activity</span>
+              <span>Actividad</span>
               <Select
-                label="Activity"
+                label="Actividad"
                 value={options.activityType}
                 options={ACTIVITY_TYPES}
                 onChange={(activityType) => set({ activityType })}
               />
             </label>
             <label className={settingsUi.controlRow}>
-              <span>Name</span>
+              <span>Nombre</span>
               <input
                 className={settingsUi.input}
                 placeholder="BitChord"
@@ -240,34 +240,34 @@ export function DiscordSettings() {
               />
             </label>
             <label className={settingsUi.controlRow}>
-              <span>Status</span>
-              <Select label="Status" value={options.status} options={STATUSES} onChange={(status) => set({ status })} />
+              <span>Estado</span>
+              <Select label="Estado" value={options.status} options={STATUSES} onChange={(status) => set({ status })} />
             </label>
             <Toggle
-              label="Lead with the song"
-              detail="Member lists show the song title instead of the artist."
+              label="Destacar la canción"
+              detail="Las listas de miembros muestran el título de la canción en lugar del artista."
               checked={options.useDetails}
               onChange={(v) => set({ useDetails: v })}
             />
-            <Toggle label="Listen button" checked={options.button1Visible} onChange={(v) => set({ button1Visible: v })} />
+            <Toggle label="Botón Escuchar" checked={options.button1Visible} onChange={(v) => set({ button1Visible: v })} />
             {options.button1Visible && (
               <label className={settingsUi.controlRow}>
-                <span>Listen button text</span>
+                <span>Texto del botón Escuchar</span>
                 <input
                   className={settingsUi.input}
-                  placeholder="Listen on YouTube Music"
+                  placeholder="Escuchar en YouTube Music"
                   value={options.button1Text}
                   onChange={(e) => set({ button1Text: e.currentTarget.value })}
                 />
               </label>
             )}
-            <Toggle label="BitChord button" checked={options.button2Visible} onChange={(v) => set({ button2Visible: v })} />
+            <Toggle label="Botón BitChord" checked={options.button2Visible} onChange={(v) => set({ button2Visible: v })} />
             {options.button2Visible && (
               <label className={settingsUi.controlRow}>
-                <span>BitChord button text</span>
+                <span>Texto del botón BitChord</span>
                 <input
                   className={settingsUi.input}
-                  placeholder="Visit BitChord"
+                  placeholder="Visitar BitChord"
                   value={options.button2Text}
                   onChange={(e) => set({ button2Text: e.currentTarget.value })}
                 />
@@ -277,8 +277,8 @@ export function DiscordSettings() {
         )}
       </section>
       <p className={settingsUi.footer}>
-        This uses your Discord account’s own token, which Discord’s terms don’t allow. Button text can use {'{song_name}'},{' '}
-        {'{artist_name}'} and {'{album_name}'}.
+        Esto usa el token de tu propia cuenta de Discord, lo cual no está permitido por los términos de Discord. El texto del botón puede usar {'{song_name}'},{' '}
+        {'{artist_name}'} y {'{album_name}'}.
       </p>
     </>
   );

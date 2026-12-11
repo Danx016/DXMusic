@@ -47,7 +47,7 @@ export default function ListenTogetherPage() {
 
   return (
     <div className={settingsUi.centered}>
-      <PageHeader title="Listen Together" back fallback="/settings" />
+      <PageHeader title="Escuchar juntos" back fallback="/settings" />
       <div className={settingsUi.body}>
         {state.code ? (
           <InParty />
@@ -65,8 +65,7 @@ export default function ListenTogetherPage() {
 function SignInFirst() {
   return (
     <p className={`${settingsUi.footer} mb-4`}>
-      Listen Together uses your YouTube Music account for your name and picture in the party. Sign in on music.youtube.com,
-      then come back.
+      Escuchar juntos usa tu cuenta de YouTube Music para tu nombre y foto en la sesión. Inicia sesión en music.youtube.com y vuelve.
     </p>
   );
 }
@@ -85,17 +84,17 @@ function StartOrJoin({ signedIn }: { signedIn: boolean }) {
   return (
     <>
       <p className={lede}>
-        Listen to the same music at the same moment with up to five devices. Anyone in the party can play, pause and skip.
+        Escucha la misma música al mismo tiempo con hasta cinco dispositivos. Cualquiera en la sesión puede reproducir, pausar y saltar.
       </p>
       {!signedIn && <SignInFirst />}
       <section className={settingsUi.group}>
         <div className={settingsUi.row}>
           <span className={settingsUi.rowText}>
-            <span>Start a Party</span>
-            <span className={settingsUi.rowDetail}>Whatever you’re playing comes with you.</span>
+            <span>Iniciar una sesión</span>
+            <span className={settingsUi.rowDetail}>Lo que estés reproduciendo viene contigo.</span>
           </span>
           <button className={primary} disabled={!signedIn || create.isPending} onClick={() => create.mutate()}>
-            {create.isPending ? 'Starting…' : 'Start'}
+            {create.isPending ? 'Iniciando…' : 'Iniciar'}
           </button>
         </div>
         <form
@@ -106,46 +105,46 @@ function StartOrJoin({ signedIn }: { signedIn: boolean }) {
             if (cleaned) navigate(`/invite/${cleaned}`);
           }}
         >
-          <span>Join with a Code</span>
+          <span>Unirse con un código</span>
           <span className="flex gap-2">
             <input
               className="w-[110px] flex-none rounded-[8px] border-0 bg-quaternary px-2.5 py-[5px] text-center type-body tracking-[0.12em] text-primary uppercase"
               value={code}
               maxLength={7}
               placeholder="ABC123"
-              aria-label="Party code"
+              aria-label="Código de sesión"
               onChange={(e) => setCode(e.currentTarget.value.toUpperCase())}
             />
             <button className={primary} type="submit" disabled={!cleanCode(code)}>
-              Join
+              Unirse
             </button>
           </span>
         </form>
       </section>
 
-      <h2 className={settingsUi.sectionHeader}>You</h2>
+      <h2 className={settingsUi.sectionHeader}>Tú</h2>
       <section className={settingsUi.group}>
         <label className={settingsUi.controlRow}>
-          <span>Name in parties</span>
+          <span>Nombre en sesiones</span>
           <input
             className={settingsUi.input}
-            placeholder="Your YouTube name"
+            placeholder="Tu nombre de YouTube"
             value={settings.nickname}
             maxLength={80}
             onChange={(e) => update({ nickname: e.currentTarget.value })}
           />
         </label>
         <label className={settingsUi.controlRow}>
-          <span>Party server</span>
+          <span>Servidor de sesiones</span>
           <input
             className={settingsUi.input}
-            placeholder="BitChord’s server"
+            placeholder="Servidor de BitChord"
             value={settings.customServer}
             onChange={(e) => update({ customServer: e.currentTarget.value })}
           />
         </label>
       </section>
-      <p className={settingsUi.footer}>Leave the server empty to use BitChord’s. Anyone joining your party uses the server it’s on.</p>
+      <p className={settingsUi.footer}>Deja el servidor vacío para usar el de BitChord. Quien se una a tu sesión usará el servidor en el que esté.</p>
     </>
   );
 }
@@ -158,13 +157,13 @@ function InviteCard({ code, server, signedIn }: { code: string; server: string |
   return (
     <div className={invite}>
       <p className={inviteCode}>{code}</p>
-      {preview.isPending && <p className={settingsUi.footer}>Looking up the party…</p>}
+      {preview.isPending && <p className={settingsUi.footer}>Buscando la sesión…</p>}
       {preview.isError && <p className={error}>{messageOf(preview.error)}</p>}
       {data && (
         <>
           <p className={lede}>
-            {data.hostName ? `${data.hostName}’s party` : 'A Listen Together party'}
-            {data.memberCount ? ` · ${data.memberCount} of ${data.maxMembers} listening` : ''}
+            {data.hostName ? `Sesión de ${data.hostName}` : 'Una sesión de Escuchar juntos'}
+            {data.memberCount ? ` · ${data.memberCount} de ${data.maxMembers} escuchando` : ''}
           </p>
           <div className="flex gap-1.5">
             {data.members.map((m, i) => (
@@ -179,7 +178,7 @@ function InviteCard({ code, server, signedIn }: { code: string; server: string |
         disabled={!signedIn || join.isPending || data?.isFull || preview.isError}
         onClick={() => join.mutate()}
       >
-        {data?.isFull ? 'This party is full' : join.isPending ? 'Joining…' : 'Tap to Join'}
+        {data?.isFull ? 'Esta sesión está llena' : join.isPending ? 'Uniéndose…' : 'Toca para unirte'}
       </button>
     </div>
   );
@@ -211,11 +210,11 @@ function InParty() {
   const status =
     state.connection === 'live'
       ? state.clockSynced
-        ? `In sync · ${state.roundTripMs} ms round trip`
-        : 'Measuring the clock…'
+        ? `Sincronizado · ${state.roundTripMs} ms de latencia`
+        : 'Midiendo el reloj…'
       : state.connection === 'connecting'
-        ? 'Reconnecting…'
-        : 'Offline';
+        ? 'Reconectando…'
+        : 'Sin conexión';
 
   return (
     <>
@@ -228,12 +227,12 @@ function InParty() {
           title={link}
         >
           {copied ? <Check size={15} /> : <Copy size={15} />}
-          {copied ? 'Copied' : 'Copy Invite Link'}
+          {copied ? 'Copiado' : 'Copiar enlace de invitación'}
         </button>
       </div>
 
       <h2 className={settingsUi.sectionHeader}>
-        Listening · {state.members.length} of {state.maxMembers}
+        Escuchando · {state.members.length} de {state.maxMembers}
       </h2>
       <section className={settingsUi.group}>
         {state.members.map((m) => (
@@ -241,13 +240,13 @@ function InParty() {
             <Avatar name={m.displayName} url={m.avatarUrl} />
             <span className={settingsUi.integrationName}>
               {m.displayName}
-              {m.memberId === state.you?.memberId && <span className="text-secondary"> (you)</span>}
+              {m.memberId === state.you?.memberId && <span className="text-secondary"> (tú)</span>}
             </span>
             <span className={settingsUi.value}>
-              {m.isHost && <Crown size={14} aria-label="Host" />}
-              <span className="size-2 rounded-full bg-quaternary data-on:bg-green" data-on={m.connected || undefined} title={m.connected ? 'Connected' : 'Reconnecting'} />
+              {m.isHost && <Crown size={14} aria-label="Anfitrión" />}
+              <span className="size-2 rounded-full bg-quaternary data-on:bg-green" data-on={m.connected || undefined} title={m.connected ? 'Conectado' : 'Reconectando'} />
               {isHost && m.memberId !== state.you?.memberId && (
-                <button className={settingsUi.inlineButton} onClick={() => party.kick(m.memberId)} title="Remove from the party">
+                <button className={settingsUi.inlineButton} onClick={() => party.kick(m.memberId)} title="Expulsar de la sesión">
                   <UserMinus size={13} />
                 </button>
               )}
@@ -256,28 +255,28 @@ function InParty() {
         ))}
       </section>
 
-      <h2 className={settingsUi.sectionHeader}>Party</h2>
+      <h2 className={settingsUi.sectionHeader}>Sesión</h2>
       <section className={settingsUi.group}>
         <Toggle
-          label="AutoPlay"
-          detail="Keep the party going with similar music when the queue runs out."
+          label="Reproducción automática"
+          detail="Mantén la música sonando con canciones similares cuando se acabe la cola."
           checked={state.playback.autoplayEnabled}
           onChange={(on) => !locked && party.setAutoplay(on)}
         />
         {isHost && (
           <Toggle
-            label="Only I control the music"
-            detail="Others can listen but not play, pause, skip or change the queue."
+            label="Solo yo controlo la música"
+            detail="Los demás pueden escuchar, pero no reproducir, pausar, saltar ni cambiar la cola."
             checked={state.hostOnlyControl}
             onChange={party.setHostOnlyControl}
           />
         )}
       </section>
-      {locked && <p className={settingsUi.footer}>The host controls the music in this party. You can still pause your own device.</p>}
+      {locked && <p className={settingsUi.footer}>El anfitrión controla la música en esta sesión. Aún puedes pausar en tu dispositivo.</p>}
 
       {state.activity.length > 0 && (
         <>
-          <h2 className={settingsUi.sectionHeader}>Activity</h2>
+          <h2 className={settingsUi.sectionHeader}>Actividad</h2>
           <section className={settingsUi.group}>
             {state.activity.slice(0, 8).map((a, i) => (
               <div key={i} className={settingsUi.row}>
@@ -296,7 +295,7 @@ function InParty() {
 
       <button className="mx-4 mt-6 inline-flex items-center gap-1.5 type-body-emphasized text-red" onClick={() => void leaveParty().then(() => navigate('/settings/listen-together'))}>
         <LogOut size={15} />
-        Leave Party
+        Salir de la sesión
       </button>
     </>
   );

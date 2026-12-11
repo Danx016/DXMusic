@@ -105,7 +105,7 @@ export function VolumeControl({ open, onOpen, className, iconSize = 20 }: Volume
           max={1}
           step={0.01}
           value={level}
-          aria-label="Volume"
+          aria-label="Volumen"
           tabIndex={open ? 0 : -1}
           onPointerDown={() => setDragging(true)}
           onChange={(e) => setVolume(Number(e.currentTarget.value))}
@@ -113,7 +113,7 @@ export function VolumeControl({ open, onOpen, className, iconSize = 20 }: Volume
       </div>
       <button
         className={className}
-        aria-label={muted ? 'Unmute' : 'Mute'}
+        aria-label={muted ? 'Activar sonido' : 'Silenciar'}
         aria-pressed={muted}
         onClick={toggleMute}
         onPointerEnter={onOpen}

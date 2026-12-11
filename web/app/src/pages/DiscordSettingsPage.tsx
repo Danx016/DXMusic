@@ -13,21 +13,21 @@ export default function DiscordSettingsPage() {
       <div className={settingsUi.body}>
         <section className={settingsUi.group}>
           <div className={settingsUi.integrationPlain}>
-            <span className={settingsUi.integrationName}>Account</span>
+            <span className={settingsUi.integrationName}>Cuenta</span>
             <DiscordIntegration />
           </div>
         </section>
         {status.state === 'ready' && !status.discord.connected && (
           <p className={settingsUi.footer}>
             {config.desktop
-              ? 'Connect opens discord.com in a BitChord window and reads your session there, once you’re signed in.'
-              : 'Connect opens a page from the extension that reads your Discord session from a discord.com tab. The web player never sees it.'}{' '}
-            This uses your account’s own token, which Discord’s terms don’t allow.
+              ? 'Conectar abre discord.com en una ventana de BitChord y lee tu sesión ahí, una vez que hayas iniciado sesión.'
+              : 'Conectar abre una página de la extensión que lee tu sesión de Discord desde una pestaña de discord.com. El reproductor web nunca la ve.'}{' '}
+            Esto usa el token de tu propia cuenta, lo cual no está permitido por los términos de Discord.
           </p>
         )}
         {status.state === 'ready' && status.discord.connected && (
           <>
-            <h2 className={settingsUi.sectionHeader}>Presence</h2>
+            <h2 className={settingsUi.sectionHeader}>Presencia</h2>
             <DiscordSettings />
           </>
         )}

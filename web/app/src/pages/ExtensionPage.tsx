@@ -34,38 +34,38 @@ function downloadsFor(published: PublishedExtension | null): Download[] {
   return [
     {
       browser: 'chrome',
-      title: 'Download for Chrome',
-      detail: 'Chrome, Edge, Brave and other Chromium browsers',
+      title: 'Descargar para Chrome',
+      detail: 'Chrome, Edge, Brave y otros navegadores basados en Chromium',
       href: published ? downloadUrl(published.files.chrome) : config.extensionChromeUrl,
       Icon: FaChrome,
       steps: [
-        `Extract the zip somewhere you’ll keep it. It holds one folder, ${folder('chrome')}.`,
-        'Open chrome://extensions and turn on Developer mode.',
-        'Choose Load unpacked and select that folder.',
-        'Come back to this page: the status above turns to Installed.',
+        `Extrae el zip en un lugar donde lo conserves. Contiene una carpeta, ${folder('chrome')}.`,
+        'Abre chrome://extensions y activa el Modo de desarrollador.',
+        'Elige Cargar descomprimida y selecciona esa carpeta.',
+        'Vuelve a esta página: el estado de arriba cambiará a Instalada.',
       ],
       updateSteps: [
-        `Extract the new zip. It holds ${folder('chrome')}.`,
-        'In chrome://extensions, choose Load unpacked and select that folder. It has the same ID, so it takes the old one’s place and keeps your settings.',
-        'Delete the old folder, then come back to this page: the version above updates on its own.',
+        `Extrae el nuevo zip. Contiene ${folder('chrome')}.`,
+        'En chrome://extensions, elige Cargar descomprimida y selecciona esa carpeta. Tiene el mismo ID, así que reemplaza a la anterior y conserva tus ajustes.',
+        'Elimina la carpeta antigua y vuelve a esta página: la versión de arriba se actualiza sola.',
       ],
     },
     {
       browser: 'firefox',
-      title: 'Download for Firefox',
-      detail: 'Firefox 128 or newer',
+      title: 'Descargar para Firefox',
+      detail: 'Firefox 128 o superior',
       href: published ? downloadUrl(published.files.firefox) : config.extensionFirefoxUrl,
       Icon: FaFirefoxBrowser,
       steps: [
-        `Extract the zip. It holds one folder, ${folder('firefox')}.`,
-        'Open about:debugging#/runtime/this-firefox and choose Load Temporary Add-on.',
-        'Select manifest.json inside that folder.',
-        'Firefox removes temporary add-ons when it quits; a signed version is coming.',
+        `Extrae el zip. Contiene una carpeta, ${folder('firefox')}.`,
+        'Abre about:debugging#/runtime/this-firefox y elige Cargar complemento temporal.',
+        'Selecciona manifest.json dentro de esa carpeta.',
+        'Firefox elimina los complementos temporales al cerrarse; pronto habrá una versión firmada.',
       ],
       updateSteps: [
-        `Extract the new zip. It holds ${folder('firefox')}.`,
-        'In about:debugging, choose Load Temporary Add-on and select manifest.json in the new folder.',
-        'Come back to this page: the version above updates on its own.',
+        `Extrae el nuevo zip. Contiene ${folder('firefox')}.`,
+        'En about:debugging, elige Cargar complemento temporal y selecciona manifest.json en la nueva carpeta.',
+        'Vuelve a esta página: la versión de arriba se actualiza sola.',
       ],
     },
   ];
@@ -84,25 +84,25 @@ interface Integration {
 }
 
 const INTEGRATIONS: Integration[] = [
-  { name: 'YouTube Music', Icon: SiYoutubemusic, color: '#ff0033', capability: 'yt', ready: 'Playback ready · not signed in' },
-  { name: 'Spotify', Icon: SiSpotify, color: '#1ed760', capability: 'spotify', ready: 'Not connected' },
-  { name: 'Discord', Icon: SiDiscord, color: '#5865f2', capability: 'discord', ready: 'Off' },
+  { name: 'YouTube Music', Icon: SiYoutubemusic, color: '#ff0033', capability: 'yt', ready: 'Reproducción lista · sin sesión iniciada' },
+  { name: 'Spotify', Icon: SiSpotify, color: '#1ed760', capability: 'spotify', ready: 'No conectado' },
+  { name: 'Discord', Icon: SiDiscord, color: '#5865f2', capability: 'discord', ready: 'Desactivado' },
 ];
 
 /** YouTube Music's row: who requests act as, once the extension reports it. */
 function youtubeStatus(auth: YtAuthStatus): string | null {
   if (auth.state !== 'ready') return null;
   const { browserSignedIn, connected, active } = auth.auth;
-  if (!browserSignedIn) return 'Playback ready · not signed in';
-  if (!connected) return 'Disconnected';
-  return active ? `Signed in as ${active.name}` : 'Signed in · no account could be read';
+  if (!browserSignedIn) return 'Reproducción lista · sin sesión iniciada';
+  if (!connected) return 'Desconectado';
+  return active ? `Sesión iniciada como ${active.name}` : 'Sesión iniciada · no se pudo leer la cuenta';
 }
 
 /** One integration's state, honest about what this extension version can do. */
 function integrationStatus(status: ExtensionStatus, integration: Integration, auth: YtAuthStatus): string {
-  if (status.state === 'checking') return 'Checking…';
-  if (status.state === 'missing') return 'Needs the extension';
-  if (!status.extension.info.capabilities.includes(integration.capability)) return 'Not available in this version yet';
+  if (status.state === 'checking') return 'Comprobando…';
+  if (status.state === 'missing') return 'Requiere la extensión';
+  if (!status.extension.info.capabilities.includes(integration.capability)) return 'Aún no disponible en esta versión';
   return (integration.capability === 'yt' && youtubeStatus(auth)) || integration.ready;
 }
 
@@ -121,36 +121,36 @@ export default function ExtensionPage() {
 
   return (
     <div className={settingsUi.centered}>
-      <PageHeader title="DXMusic Extension" back fallback="/settings" />
+      <PageHeader title="Extensión DXMusic" back fallback="/settings" />
       <div className={settingsUi.body}>
         <section className={settingsUi.group} aria-live="polite">
           <div className={settingsUi.row}>
-            <span>Status</span>
+            <span>Estado</span>
             <span className={settingsUi.value}>
-              {status.state === 'checking' && 'Checking…'}
-              {status.state === 'missing' && 'Not installed'}
+              {status.state === 'checking' && 'Comprobando…'}
+              {status.state === 'missing' && 'No instalada'}
               {status.state === 'present' && (
                 <>
                   <span className={settingsUi.dot} aria-hidden="true" />
-                  Installed · v{status.extension.info.version}
+                  Instalada · v{status.extension.info.version}
                 </>
               )}
             </span>
           </div>
           {update.state !== 'unknown' && (
             <div className={settingsUi.row}>
-              <span>Latest</span>
+              <span>Última</span>
               <span className={settingsUi.value}>
                 v{update.latest.version}
-                {update.state === 'current' && ' · Up to date'}
+                {update.state === 'current' && ' · Actualizada'}
               </span>
             </div>
           )}
           {status.state === 'present' && (
             <div className={settingsUi.row}>
-              <span>Connection</span>
+              <span>Conexión</span>
               <span className={settingsUi.value}>
-                {status.extension.bridge.transport === 'external' ? 'Direct' : 'Page relay'} ·{' '}
+                {status.extension.bridge.transport === 'external' ? 'Directa' : 'Retransmisión de página'} ·{' '}
                 {status.extension.info.browser === 'firefox' ? 'Firefox' : 'Chromium'}
               </span>
             </div>
@@ -166,10 +166,10 @@ export default function ExtensionPage() {
             >
               <span className={settingsUi.updateDot} aria-hidden="true" />
               <span className={settingsUi.downloadText}>
-                <span className={settingsUi.downloadTitle}>Update to v{update.latest.version}</span>
+                <span className={settingsUi.downloadTitle}>Actualizar a v{update.latest.version}</span>
                 <span className={settingsUi.downloadDetail}>
-                  You have v{update.installed}. Download the new {forUpdate.browser === 'firefox' ? 'Firefox' : 'Chrome'}{' '}
-                  build, then reload the extension.
+                  Tienes v{update.installed}. Descarga la nueva compilación para {forUpdate.browser === 'firefox' ? 'Firefox' : 'Chrome'}{' '}
+                  y luego recarga la extensión.
                 </span>
               </span>
               <ChevronRight size={16} strokeWidth={2.4} className={settingsUi.chevron} />
@@ -184,11 +184,11 @@ export default function ExtensionPage() {
           </>
         )}
         <p className={settingsUi.footer}>
-          The extension does the networking and sign-in work a web page isn’t allowed to do. Addons and most lyric
-          providers work without it.
+          La extensión realiza el trabajo de red e inicio de sesión que una página web no tiene permitido hacer. Los complementos y la mayoría de
+          proveedores de letras funcionan sin ella.
         </p>
 
-        <h2 className={settingsUi.sectionHeader}>Get the extension</h2>
+        <h2 className={settingsUi.sectionHeader}>Obtener la extensión</h2>
         <section className={settingsUi.group}>
           {downloads.map(({ browser, title, detail, href, Icon }) => (
             <a
@@ -203,7 +203,7 @@ export default function ExtensionPage() {
                 <span className={settingsUi.downloadTitle}>{title}</span>
                 <span className={settingsUi.downloadDetail}>
                   {detail}
-                  {browser === currentBrowser && ' · This browser'}
+                  {browser === currentBrowser && ' · Este navegador'}
                 </span>
               </span>
               <ChevronRight size={16} strokeWidth={2.4} className={settingsUi.chevron} />
@@ -217,10 +217,10 @@ export default function ExtensionPage() {
             ))}
           </ol>
         ) : (
-          <p className={settingsUi.footer}>Pick your browser to download the extension and see how to install it.</p>
+          <p className={settingsUi.footer}>Elige tu navegador para descargar la extensión y ver cómo instalarla.</p>
         )}
 
-        <h2 className={settingsUi.sectionHeader}>Integrations</h2>
+        <h2 className={settingsUi.sectionHeader}>Integraciones</h2>
         <section className={settingsUi.group}>
           {INTEGRATIONS.map((integration) => (
             <div key={integration.name} className={settingsUi.integration}>
@@ -242,12 +242,12 @@ export default function ExtensionPage() {
           <p className={settingsUi.footer}>YouTube Music: {auth.auth.problem}.</p>
         )}
         <p className={settingsUi.footer}>
-          Sign-ins stay inside the extension: this page only ever sees results, never your cookies or tokens.
+          Los inicios de sesión permanecen dentro de la extensión: esta página solo ve los resultados, nunca tus cookies ni tokens.
         </p>
         <p className={settingsUi.footer}>
-          Spotify Canvas, Discord presence and Listen Together are in{' '}
+          Spotify Canvas, la presencia de Discord y Escuchar juntos están en{' '}
           <PrefetchLink to="/settings" className={settingsUi.inlineLink}>
-            Settings
+            Ajustes
           </PrefetchLink>
           .
         </p>

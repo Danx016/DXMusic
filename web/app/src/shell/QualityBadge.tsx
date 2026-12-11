@@ -153,11 +153,11 @@ const shine: CSSProperties = {
 };
 
 const LABELS = {
-  upgrading: 'Upgrading quality',
+  upgrading: 'Mejorando calidad',
   dolby: 'Dolby Atmos',
   'hi-res': 'Hi-Res Lossless',
   lossless: 'Lossless',
-  high: 'High quality',
+  high: 'Alta calidad',
 } as const;
 
 /**
@@ -203,8 +203,8 @@ export function QualityBadge({ className = '', compact = false }: { className?: 
         type="button"
         onClick={openPipeline}
         className={`pointer-events-auto inline-flex shrink-0 animate-enter motion-reduce:animate-none cursor-pointer items-center rounded-xs transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40 active:scale-95 ${className}`}
-        title={`${label} — Audio Pipeline`}
-        aria-label={`${label} — Open Audio Pipeline`}
+        title={`${label} — Cadena de audio`}
+        aria-label={`${label} — Abrir cadena de audio`}
         aria-haspopup="dialog"
       >
         {glyph}

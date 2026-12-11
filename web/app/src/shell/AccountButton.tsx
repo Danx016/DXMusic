@@ -69,14 +69,14 @@ export function AccountButton() {
     return (
       <a className={googlePill} href={SIGN_IN_URL} target="_blank" rel="noreferrer">
         <GoogleIcon size={18} />
-        <span>Continue with Google</span>
+        <span>Continuar con Google</span>
       </a>
     );
   }
   if (!auth.connected) {
     return (
       <button className={pill} onClick={() => connect.mutate(true)} disabled={connect.isPending}>
-        Connect YouTube Music
+        Conectar YouTube Music
       </button>
     );
   }
@@ -89,7 +89,7 @@ export function AccountButton() {
         onClick={() => refresh.mutate()}
         disabled={refresh.isPending}
       >
-        {refresh.isPending ? 'Reading account…' : 'Retry YouTube Sign-In'}
+        {refresh.isPending ? 'Leyendo cuenta…' : 'Reintentar inicio de sesión de YouTube'}
       </button>
     );
   }
@@ -110,7 +110,7 @@ export function AccountButton() {
         {multiple && <ChevronsUpDown size={14} strokeWidth={2} className="flex-none text-secondary" />}
       </button>
       {anchor && (
-        <Menu anchor={anchor} placement="above-start" onClose={close} label="Account">
+        <Menu anchor={anchor} placement="above-start" onClose={close} label="Cuenta">
           {auth.accounts.map((account) => (
             <div key={account.authUser} role="group" aria-label={account.email ?? account.name}>
               <MenuHeader>{account.email ?? account.name}</MenuHeader>
@@ -119,7 +119,7 @@ export function AccountButton() {
                   key={channel.id}
                   checked={channel.id === active.id}
                   icon={<Avatar src={channel.avatarUrl} name={channel.name} size={20} />}
-                  trailing={channel.brand ? 'Brand' : undefined}
+                  trailing={channel.brand ? 'Marca' : undefined}
                   onSelect={() => {
                     close();
                     if (channel.id !== active.id) select.mutate(channel.id);
@@ -138,7 +138,7 @@ export function AccountButton() {
             }}
             trailing={<ArrowUpRight size={13} />}
           >
-            Add Account
+            Agregar cuenta
           </MenuItem>
           <MenuItem
             destructive
@@ -147,7 +147,7 @@ export function AccountButton() {
               connect.mutate(false);
             }}
           >
-            Disconnect from BitChord
+            Desconectar de BitChord
           </MenuItem>
         </Menu>
       )}

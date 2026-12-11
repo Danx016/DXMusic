@@ -17,15 +17,15 @@ const DISMISSED_KEY = 'bitchord:automix-memory-warning';
 export function useTurnOnAutomix(): { turnOn: () => void; dialog: ReactNode } {
   const enable = useCallback(() => usePlayer.getState().setAutomix(true), []);
   const { ask, dialog } = useRememberedConfirm(DISMISSED_KEY, enable, {
-    title: 'Automix Uses More Memory',
-    confirmLabel: 'Turn On Automix',
+    title: 'Automix usa más memoria',
+    confirmLabel: 'Activar Automix',
     children: (
       <>
         <p>
-          Automix listens to each new song with on-device models to find its beats, key and vocals. While it does, for about a
-          minute each time a new song comes up, BitChord can use up to around 1 GB of memory.
+          Automix analiza cada canción nueva con modelos en el dispositivo para detectar su ritmo, tonalidad y voces. Mientras lo
+          hace, durante aproximadamente un minuto cada vez que suena una canción nueva, BitChord puede usar alrededor de 1 GB de memoria.
         </p>
-        <p>The rest of the time it uses no more than usual. On a computer with little memory free, other apps may slow down meanwhile.</p>
+        <p>El resto del tiempo no usa más memoria de lo habitual. En un equipo con poca memoria libre, otras aplicaciones podrían ir más lento mientras tanto.</p>
       </>
     ),
   });

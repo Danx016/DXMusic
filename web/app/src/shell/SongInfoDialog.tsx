@@ -46,17 +46,17 @@ export function SongInfoDialog() {
       : null;
   const isAddonSource = track.videoId.startsWith('src:');
   const rows: [string, string | null, boolean?][] = [
-    ['Title', track.title],
-    ['Artists', track.artists.map((a) => a.name).join(', ') || null],
-    ['Album', track.album?.name ?? null],
-    ['Duration', track.durationSec || playing?.durationSec ? formatDuration(track.durationSec ?? playing!.durationSec) : null],
-    ['Plays', track.plays],
-    ['Explicit', track.explicit ? 'Yes' : null],
-    [isAddonSource ? 'Source ID' : 'Video ID', track.videoId, true],
-    ['Playing ID', playing && playing.videoId !== track.videoId ? playing.videoId : null, true],
-    ['Stream', playing ? describeStream(playing) : null],
-    ['Format', playing?.format ?? null],
-    ['Loudness', playing?.loudnessDb != null ? `${playing.loudnessDb.toFixed(1)} dB` : null],
+    ['Título', track.title],
+    ['Artistas', track.artists.map((a) => a.name).join(', ') || null],
+    ['Álbum', track.album?.name ?? null],
+    ['Duración', track.durationSec || playing?.durationSec ? formatDuration(track.durationSec ?? playing!.durationSec) : null],
+    ['Reproducciones', track.plays],
+    ['Explícita', track.explicit ? 'Sí' : null],
+    [isAddonSource ? 'ID de origen' : 'ID de video', track.videoId, true],
+    ['ID en reproducción', playing && playing.videoId !== track.videoId ? playing.videoId : null, true],
+    ['Transmisión', playing ? describeStream(playing) : null],
+    ['Formato', playing?.format ?? null],
+    ['Sonoridad', playing?.loudnessDb != null ? `${playing.loudnessDb.toFixed(1)} dB` : null],
   ];
 
   return createPortal(
@@ -75,7 +75,7 @@ export function SongInfoDialog() {
         aria-labelledby="song-info-title"
       >
         <h2 id="song-info-title" className="px-5 pt-4 pb-3 text-center text-[17px] leading-[22px] font-bold tracking-[-0.01em]">
-          Song Info
+          Información de la canción
         </h2>
         <dl className="max-h-[min(460px,calc(100vh-160px))] overflow-y-auto px-5 pb-2 [scrollbar-width:none]">
           {rows
@@ -87,8 +87,8 @@ export function SongInfoDialog() {
                 {copyable ? (
                   <button
                     className="-my-1 shrink-0 rounded-full p-1.5 text-white/70 hover:bg-white/12 hover:text-white"
-                    aria-label={`Copy ${label}`}
-                    onClick={() => void copyText(value!, `${label} copied`)}
+                    aria-label={`Copiar ${label}`}
+                    onClick={() => void copyText(value!, `${label} copiado`)}
                   >
                     <Copy size={14} />
                   </button>
@@ -101,7 +101,7 @@ export function SongInfoDialog() {
             className="w-full rounded-[18px] py-2.5 text-[15px] font-semibold text-white hover:bg-white/10"
             onClick={close}
           >
-            Done
+            Listo
           </button>
         </div>
       </div>

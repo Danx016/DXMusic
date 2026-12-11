@@ -80,8 +80,8 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 private enum class EqTab(val label: String) {
-    BANDS("Bands"),
-    PRESETS("Presets"),
+    BANDS("Bandas"),
+    PRESETS("Preajustes"),
 }
 
 /**
@@ -100,29 +100,29 @@ fun TvEqualizerDialog(
 
     val presets: List<Pair<EqualizerPreset, String>> = remember {
         listOf(
-            EqualizerPreset.FLAT to "Flat",
-            EqualizerPreset.ACOUSTIC to "Acoustic",
-            EqualizerPreset.BASS_BOOST to "Bass Booster",
-            EqualizerPreset.BASS_CUT to "Bass Reducer",
-            EqualizerPreset.CLASSICAL to "Classical",
-            EqualizerPreset.ELECTRONIC to "Electronic",
+            EqualizerPreset.FLAT to "Plano",
+            EqualizerPreset.ACOUSTIC to "Acústico",
+            EqualizerPreset.BASS_BOOST to "Refuerzo de graves",
+            EqualizerPreset.BASS_CUT to "Reductor de graves",
+            EqualizerPreset.CLASSICAL to "Clásica",
+            EqualizerPreset.ELECTRONIC to "Electrónica",
             EqualizerPreset.HIP_HOP to "Hip-Hop",
             EqualizerPreset.JAZZ to "Jazz",
-            EqualizerPreset.LOUDNESS to "Loudness",
+            EqualizerPreset.LOUDNESS to "Sonoridad",
             EqualizerPreset.ROCK to "Rock",
-            EqualizerPreset.SPOKEN_WORD to "Spoken Word",
-            EqualizerPreset.TREBLE_BOOST to "Treble Booster",
-            EqualizerPreset.TREBLE_CUT to "Treble Reducer",
-            EqualizerPreset.VOCAL to "Vocal Booster",
-            EqualizerPreset.SMALL_SPEAKERS to "Small Speakers",
-            EqualizerPreset.LATE_NIGHT to "Late Night",
+            EqualizerPreset.SPOKEN_WORD to "Voz hablada",
+            EqualizerPreset.TREBLE_BOOST to "Refuerzo de agudos",
+            EqualizerPreset.TREBLE_CUT to "Reductor de agudos",
+            EqualizerPreset.VOCAL to "Refuerzo vocal",
+            EqualizerPreset.SMALL_SPEAKERS to "Altavoces pequeños",
+            EqualizerPreset.LATE_NIGHT to "Modo nocturno",
         )
     }
 
-    TvDialog(title = "Equalizer", width = 512.dp, onDismissRequest = onDismiss) {
+    TvDialog(title = "Ecualizador", width = 512.dp, onDismissRequest = onDismiss) {
         TvListRow(
-            title = "Equalizer",
-            value = if (enabled) "On" else "Off",
+            title = "Ecualizador",
+            value = if (enabled) "Activado" else "Desactivado",
             modifier = Modifier.tvInitialFocus(),
             onClick = { AppSettings.setEqualizerEnabled(!enabled) },
         )
@@ -164,13 +164,13 @@ fun TvEqualizerDialog(
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Up and down set a band. Select resets it.",
+                    text = "Arriba y abajo ajustan la banda. Seleccionar la restablece.",
                     style = TvType.Caption,
                     color = TvGlass.TextTertiary,
                 )
                 Spacer(modifier = Modifier.height(14.dp))
                 TvButton(
-                    text = "Reset All",
+                    text = "Restablecer todo",
                     onClick = {
                         AppSettings.setEqualizerBands(List(EqLayout.MANUAL_COUNT) { 0f })
                         AppSettings.setEqualizerPreset(EqualizerPreset.FLAT)

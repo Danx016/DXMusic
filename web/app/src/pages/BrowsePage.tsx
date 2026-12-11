@@ -20,12 +20,12 @@ export default function BrowsePage() {
   if (!browse.data) return <PlainSkeleton />;
 
   const page = browse.data;
-  const title = page.title || 'Browse';
+  const title = page.title || 'Explorar';
   const empty = !page.grid.length && !page.tracks.length && !page.shelves.length;
   return (
     <>
       <PageHeader title={title} back />
-      {empty && <EmptyState title="Nothing here yet" />}
+      {empty && <EmptyState title="Nada por aquí aún" />}
       {page.grid.length > 0 && (
         <ul className={seeAllGrid} data-wide={page.grid.every((i) => i.wide) || undefined}>
           {page.grid.map((item, i) => (

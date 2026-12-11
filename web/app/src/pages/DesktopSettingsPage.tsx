@@ -12,15 +12,15 @@ export default function DesktopSettingsPage() {
 
   return (
     <div className={settingsUi.centered}>
-      <PageHeader title="Desktop" back fallback="/settings" />
+      <PageHeader title="Escritorio" back fallback="/settings" />
       <div className={settingsUi.body}>
         <section className={settingsUi.group}>
           <Toggle
-            label={mac ? 'Keep in Menu Bar When Closed' : 'Keep in System Tray When Closed'}
+            label={mac ? 'Mantener en la barra de menús al cerrar' : 'Mantener en la bandeja del sistema al cerrar'}
             detail={
               mac
-                ? 'Closing the window keeps the music playing. Quit from the menu bar icon or with ⌘Q.'
-                : 'Closing the window keeps the music playing. Quit from the tray icon.'
+                ? 'Cerrar la ventana mantiene la música sonando. Sal desde el icono de la barra de menús o con ⌘Q.'
+                : 'Cerrar la ventana mantiene la música sonando. Sal desde el icono de la bandeja.'
             }
             icon={<Monitor size={18} />}
             checked={settings.data?.closeToTray ?? true}

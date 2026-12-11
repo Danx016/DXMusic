@@ -131,15 +131,15 @@ fun TvSetupScreen(
                     }
                 },
             ) {
-                TvSetupButton("Continue") {
+                TvSetupButton("Continuar") {
                     TvSettings.setTvTheme(theme.id)
                     step = SetupStep.Preferences
                 }
             }
             SetupStep.Preferences -> TvPreferencesStep(onContinue = { step = SetupStep.Done })
             SetupStep.Done -> TvSetupPage(
-                title = "You're All Set",
-                message = "Find music in Home and Explore. Everything you save is in Library.",
+                title = "Todo listo",
+                message = "Encuentra música en Inicio y Explorar. Todo lo que guardes estará en Biblioteca.",
                 hero = {
                     Icon(
                         imageVector = Icons.Rounded.CheckCircle,
@@ -149,7 +149,7 @@ fun TvSetupScreen(
                     )
                 },
             ) {
-                TvSetupButton("Start Listening", initialFocus = true) { finish() }
+                TvSetupButton("Empezar a escuchar", initialFocus = true) { finish() }
             }
         }
     }
@@ -216,19 +216,19 @@ private fun TvSignInStep(viewModel: MainViewModel, onContinue: () -> Unit) {
     }
 
     TvSetupPage(
-        title = if (signedIn) "Signed In" else "Sign In to YouTube Music",
+        title = if (signedIn) "Sesión iniciada" else "Iniciar sesión en YouTube Music",
         message = if (signedIn) {
-            "DXMusic will use ${account?.name ?: "your account"}'s library and recommendations."
+            "DXMusic usará la biblioteca y recomendaciones de ${account?.name ?: "tu cuenta"}."
         } else {
-            "Bring your library, playlists and recommendations. You can also do this later in Settings."
+            "Trae tu biblioteca, playlists y recomendaciones. También puedes hacerlo después en Ajustes."
         },
         hero = { TvAppMark(size = 77.dp) },
     ) {
         if (signedIn) {
-            TvSetupButton("Continue", initialFocus = true, onClick = onContinue)
+            TvSetupButton("Continuar", initialFocus = true, onClick = onContinue)
         } else {
-            TvSetupButton("Sign In", initialFocus = true) { signingIn = true }
-            TvSetupButton("Not Now", onClick = onContinue)
+            TvSetupButton("Iniciar sesión", initialFocus = true) { signingIn = true }
+            TvSetupButton("Ahora no", onClick = onContinue)
         }
     }
 
@@ -246,32 +246,32 @@ private fun TvPreferencesStep(onContinue: () -> Unit) {
     val spatial by TvSettings.spatialAudioEnabled.collectAsState()
 
     TvSetupPage(
-        title = "Listening",
-        message = "Select a row to turn it on or off.",
+        title = "Reproducción",
+        message = "Selecciona una opción para activarla o desactivarla.",
         hero = {
             Column(
                 modifier = Modifier.width(416.dp),
                 verticalArrangement = Arrangement.spacedBy(5.dp),
             ) {
                 TvListRow(
-                    title = "Synced Lyrics",
-                    value = if (lyrics) "On" else "Off",
+                    title = "Letras sincronizadas",
+                    value = if (lyrics) "Activado" else "Desactivado",
                     modifier = Modifier.tvInitialFocus(),
                     onClick = { AppSettings.setSyncedLyrics(!lyrics) },
                 )
                 TvListRow(
-                    title = "Motion Artwork",
-                    value = if (canvas) "On" else "Off",
+                    title = "Portada animada",
+                    value = if (canvas) "Activado" else "Desactivado",
                     onClick = { AppSettings.setAnimatedCanvas(!canvas) },
                 )
                 TvListRow(
-                    title = "Automix",
-                    value = if (automix) "On" else "Off",
+                    title = "Mezcla automática",
+                    value = if (automix) "Activado" else "Desactivado",
                     onClick = { AppSettings.setSmartFadeEnabled(!automix) },
                 )
                 TvListRow(
-                    title = "Spatial Audio",
-                    value = if (spatial) "On" else "Off",
+                    title = "Audio espacial",
+                    value = if (spatial) "Activado" else "Desactivado",
                     onClick = {
                         TvSettings.setSpatialAudioEnabled(!spatial)
                         TvSpatialAudioEngine.setEnabled(!spatial)
@@ -280,7 +280,7 @@ private fun TvPreferencesStep(onContinue: () -> Unit) {
             }
         },
     ) {
-        TvSetupButton("Continue", onClick = onContinue)
+        TvSetupButton("Continuar", onClick = onContinue)
     }
 }
 
@@ -333,7 +333,7 @@ private fun TvThemeSwatch(
             if (selected) {
                 Icon(
                     imageVector = Icons.Rounded.CheckCircle,
-                    contentDescription = "Selected",
+                    contentDescription = "Seleccionado",
                     tint = Color.White,
                     modifier = Modifier
                         .align(Alignment.TopEnd)

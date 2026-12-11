@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-prod-release:
     runs-on: ubuntu-latest
@@ -64,4 +67,28 @@ jobs:
       with:
         name: dxmusic-tv-prod-release-signed
         path: tv/build/outputs/apk/prod/release/*.apk
+
+    - name: Publish GitHub Release (if new version)
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        VERSION=$(grep -E 'extra\["bitchordVersionName"\]' build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
+        SUFFIX=$(grep -E 'extra\["bitchordBetaSuffix"\]' build.gradle.kts | sed -E 's/.*"([^"]*)".*/\1/')
+        TAG="v${VERSION}${SUFFIX:+-$SUFFIX}"
+        if gh release view "$TAG" >/dev/null 2>&1; then
+          echo "Release $TAG already exists — skipping."
+          exit 0
+        fi
+        mkdir -p release-apks
+        for apk in app/build/outputs/apk/prod/release/*.apk; do
+          base=$(basename "$apk")
+          if [[ "$base" == DXMusic-* ]]; then
+            cp "$apk" "release-apks/$base"
+          else
+            cp "$apk" "release-apks/DXMusic-${TAG}-${base}"
+          fi
+        done
+        gh release create "$TAG" release-apks/*.apk \
+          --title "DXMusic $TAG" \
+          --generate-notes
         if-no-files-found: error

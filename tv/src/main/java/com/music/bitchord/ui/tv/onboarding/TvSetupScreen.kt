@@ -104,20 +104,20 @@ fun TvSetupScreen(
     ) { current ->
         when (current) {
             SetupStep.Welcome -> TvSetupPage(
-                title = "Welcome to DXMusic",
-                message = "Your music, made for the big screen.",
+                title = "Bienvenido a DXMusic",
+                message = "Tu música, hecha para la pantalla grande.",
                 hero = { TvAppMark(size = 106.dp) },
             ) {
-                TvSetupButton("Continue", initialFocus = true) { step = SetupStep.SignIn }
-                TvSetupButton("Set Up Later") { finish() }
+                TvSetupButton("Continuar", initialFocus = true) { step = SetupStep.SignIn }
+                TvSetupButton("Configurar después") { finish() }
             }
             SetupStep.SignIn -> TvSignInStep(
                 viewModel = viewModel,
                 onContinue = { step = SetupStep.Appearance },
             )
             SetupStep.Appearance -> TvSetupPage(
-                title = "Choose a Look",
-                message = "You can change this later in Settings.",
+                title = "Elige un estilo",
+                message = "Puedes cambiarlo luego en Ajustes.",
                 hero = {
                     Row(horizontalArrangement = Arrangement.spacedBy(22.dp)) {
                         AppThemeOption.entries.forEach { option ->

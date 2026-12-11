@@ -42,9 +42,9 @@ interface NavItem {
 }
 
 const PRIMARY: NavItem[] = [
-  { to: '/search', label: 'Search', Icon: SearchIcon },
-  { to: '/home', label: 'Home', Icon: HomeIcon },
-  { to: '/new', label: 'New', Icon: NewIcon },
+  { to: '/search', label: 'Buscar', Icon: SearchIcon },
+  { to: '/home', label: 'Inicio', Icon: HomeIcon },
+  { to: '/new', label: 'Nuevo', Icon: NewIcon },
 ];
 
 const LIBRARY_ICONS: Record<Exclude<LibrarySection, 'playlists'>, NavItem['Icon']> = {
@@ -260,7 +260,7 @@ export function Sidebar() {
               <span className={icon}>
                 <MdOutlineExtension size={18} />
               </span>
-              <span className={navLabel}>DXMusic Extension</span>
+              <span className={navLabel}>Extensión DXMusic</span>
               {update.state === 'available' && (
                 <span className="ml-auto rounded-[10px] bg-key px-[7px] py-0.5 type-subhead-emphasized text-white" title={`Version ${update.latest.version} is available`}>
                   Update
@@ -276,7 +276,7 @@ export function Sidebar() {
               </div>
             ) : (
               <a className="inline-flex items-center gap-1 ps-1 type-callout text-primary hover:underline" href={config.androidAppUrl} target="_blank" rel="noreferrer">
-                <span>Get the Android app</span>
+                <span>App de Android</span>
                 <ArrowUpRight size={14} strokeWidth={2} className="transition-colors duration-200 [color:var(--artist-icon,currentColor)]" />
               </a>
             )}

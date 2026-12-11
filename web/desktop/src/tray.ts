@@ -64,9 +64,9 @@ function buildTray(getWindow: () => BrowserWindow | null, create: () => void): T
   icon.setToolTip('DXMusic');
   icon.setContextMenu(
     Menu.buildFromTemplate([
-      { label: 'Show DXMusic', click: () => showWindow(getWindow(), create) },
+      { label: 'Mostrar DXMusic', click: () => showWindow(getWindow(), create) },
       { type: 'separator' },
-      { label: 'Quit DXMusic', click: () => app.quit() },
+      { label: 'Salir de DXMusic', click: () => app.quit() },
     ]),
   );
   // Windows and most Linux trays: a click brings the window back. (macOS opens the menu.)
@@ -114,8 +114,8 @@ export function closeToTray(window: BrowserWindow, event: Electron.Event): void 
     if (seen || process.platform !== 'win32' || !tray) return;
     tray.displayBalloon({
       iconType: 'info',
-      title: 'DXMusic is still running',
-      content: 'Music keeps playing. Click the tray icon to bring DXMusic back, or right-click it to quit.',
+      title: 'DXMusic sigue ejecutándose',
+      content: 'La música sigue sonando. Haz clic en el ícono para volver a DXMusic, o clic derecho para salir.',
     });
     await settingsStore().set({ trayHintShown: true });
   })();

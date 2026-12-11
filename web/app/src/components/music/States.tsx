@@ -12,12 +12,12 @@ export const stateStyles = {
 export function NeedsExtension({ what = 'YouTube Music' }: { what?: string }) {
   return (
     <div className={stateStyles.state}>
-      <p className={stateStyles.title}>Browse {what} with the DXMusic extension</p>
+      <p className={stateStyles.title}>Explora {what} con la extensión DXMusic</p>
       <p className={stateStyles.detail}>
-        The extension lets this page reach YouTube Music from your own browser. Addons and lyrics work without it.
+        La extensión permite que esta página acceda a YouTube Music desde tu navegador. Los addons y letras funcionan sin ella.
       </p>
       <PrefetchLink to="/extension" className={stateStyles.button}>
-        Get the Extension
+        Obtener la extensión
       </PrefetchLink>
     </div>
   );
@@ -26,7 +26,7 @@ export function NeedsExtension({ what = 'YouTube Music' }: { what?: string }) {
 export function LoadError({ error, onRetry }: { error: unknown; onRetry: () => void }) {
   return (
     <div className={stateStyles.state}>
-      <p className={stateStyles.title}>Couldn’t load this page</p>
+      <p className={stateStyles.title}>No se pudo cargar esta página</p>
       <p className={stateStyles.detail}>{error instanceof Error ? error.message : String(error)}</p>
       <button className={stateStyles.button} onClick={onRetry}>
         Try Again

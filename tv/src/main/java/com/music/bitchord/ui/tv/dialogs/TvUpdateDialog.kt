@@ -28,16 +28,6 @@ import com.music.bitchord.ui.tv.components.TvDialog
 import com.music.bitchord.ui.tv.components.TvDialogButton
 import com.music.bitchord.ui.tv.theme.TvGlass
 import com.music.bitchord.ui.tv.theme.TvType
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
-
-/**
- * Outlives the alert on purpose: "Hide" closes it, and the download has to keep
- * going behind it. [AppUpdateChecker] holds the one download there can be.
- */
-private val downloadScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
 /**
  * A new BitChord TV release is out: download its APK and hand it to the system
